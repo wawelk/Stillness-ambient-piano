@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stillness — Music Engine Test Runner</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0d1016; color: #f2efe9; padding: 24px; }
+    .pass { color: #7ed39b; }
+    .fail { color: #e0828d; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>Music Engine Unit Tests</h1>
+  <p id="summary">Running...</p>
+  <ul id="list"></ul>
+  <script type="module">
+    import { runMusicTests } from './music.test.js';
+    const results = runMusicTests();
+    const passed = results.filter((r) => r.passed).length;
+    const failed = results.length - passed;
+    document.getElementById('summary').textContent = `${passed}/${results.length} tests passed (${failed} failed)`;
+    document.getElementById('summary').className = failed === 0 ? 'pass' : 'fail';
+    const list = document.getElementById('list');
+    for (const r of results) {
+      const li = document.createElement('li');
+      li.className = r.passed ? 'pass' : 'fail';
+      li.textContent = r.passed ? `PASS: ${r.name}` : `FAIL: ${r.name} — ${r.error}`;
+      list.appendChild(li);
+    }
+    window.__TEST_RESULTS__ = { passed, failed, total: results.length, results };
+  </script>
+</body>
+</html>
