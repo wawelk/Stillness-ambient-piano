@@ -30,9 +30,7 @@ Built with zero build steps and zero external dependencies so it runs instantly 
 
 ### Option 1: Install as an App from GitHub Pages (Recommended)
 
-Once **GitHub Pages** is enabled on this repository (`Settings → Pages → Deploy from a branch → main / (root)`), open:
-
-`https://wawelk.github.io/Stillness-ambient-piano/`
+open: `https://wawelk.github.io/Stillness-ambient-piano/`
 
 - **iPad / iPhone (Safari):** Open the URL → tap the **Share** button → **Add to Home Screen**.
 - **Desktop (Chrome / Edge):** Open the URL → click the **Install** icon in the right side of the address bar.
